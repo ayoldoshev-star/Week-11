@@ -1,0 +1,23 @@
+#include <iostream>
+using namespace std;
+
+int largestAltitude(const int gain[], int n);
+
+int gain[105];
+
+int main() {
+    int n;
+    cin >> n;
+    for (int i = 0; i < n; i++) cin >> gain[i];
+    cout << largestAltitude(gain, n) << endl;
+    return 0;
+}
+
+int largestAltitude(const int gain[], int n) {
+    int altitude = 0, best = 0;   // boshlang'ich nuqta ham hisobga olinadi
+    for (int i = 0; i < n; i++) {
+        altitude += gain[i];
+        if (altitude > best) best = altitude;
+    }
+    return best;
+}
