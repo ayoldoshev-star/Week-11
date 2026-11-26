@@ -1,0 +1,26 @@
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+void reverseString(char s[], int n);
+
+char s[100005];
+
+int main() {
+    cin >> s;
+    int n = strlen(s);
+    reverseString(s, n);
+    cout << s << endl;
+    return 0;
+}
+
+void reverseString(char s[], int n) {
+    int left = 0, right = n - 1;
+    while (left < right) {
+        char tmp = s[left];
+        s[left] = s[right];
+        s[right] = tmp;
+        left++;
+        right--;
+    }
+}
